@@ -1,7 +1,8 @@
+// MODUL 2 - Islem gecmisi (Stack) ve odunc sirasi (Queue)
 #ifndef OGRENCI_HIZMETLERI_H
 #define OGRENCI_HIZMETLERI_H
 #include <string>
-#include "kitap_katalogu.h"
+#include "modul1_kitap_katalogu.h"
 struct IslemDugumu {
     std::string aciklama;
     IslemDugumu* next;
