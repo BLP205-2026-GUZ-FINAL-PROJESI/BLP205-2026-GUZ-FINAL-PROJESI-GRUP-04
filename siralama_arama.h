@@ -1,6 +1,7 @@
+// MODUL 3 - Siralama ve arama algoritmalari
 #ifndef SIRALAMA_ARAMA_H
 #define SIRALAMA_ARAMA_H
-#include "kitap_katalogu.h"
+#include "modul1_kitap_katalogu.h"
 struct IslemSayaci {
     long long karsilastirma = 0;
     long long takas = 0;
