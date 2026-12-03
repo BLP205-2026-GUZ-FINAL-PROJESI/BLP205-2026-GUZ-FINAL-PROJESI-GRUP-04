@@ -1,4 +1,5 @@
-#include "siralama_arama.h"
+// MODUL 3 - Siralama ve arama algoritmalari
+#include "modul3_siralama_arama.h"
 #include "girdi_yardimcilari.h"
 #include <climits>
 #include <utility>
@@ -102,7 +103,15 @@ void siralamaAramaMenusu(const KitapKatalogu& katalog) {
     int secim;
     while (true) {
         menuBasligiYaz("MODUL 3 - SIRALAMA VE ARAMA");
-        cout << "1. Bubble Sort (sayfa)\n2. Insertion Sort (sayfa)\n3. Quick Sort (ID)\n4. Binary Search (ID)\n0. Ana menu\n";
+        bolumBasligiYaz("SIRALAMA / DINAMIK DIZI");
+        menuSecenegiYaz(1, "Bubble Sort     | Sayfa sayisi");
+        menuSecenegiYaz(2, "Insertion Sort  | Sayfa sayisi");
+        menuSecenegiYaz(3, "Quick Sort      | Kitap ID");
+        bolumBasligiYaz("ARAMA / SIRALI DIZI");
+        menuSecenegiYaz(4, "Binary Search   | Kitap ID");
+        cout << string(78, '-') << '\n';
+        menuSecenegiYaz(0, "Ana menu");
+        cout << '\n';
         if (!tamSayiOku("Secim: ", secim, 0, 4) || secim == 0) {
             return;
         }
@@ -113,7 +122,18 @@ void siralamaAramaMenusu(const KitapKatalogu& katalog) {
             continue;
         }
         IslemSayaci sayac;
-        if (secim == 4) {
+        // Menu secimine gore ilgili algoritmayi calistir.
+        switch (secim) {
+        case 1:
+            bubbleSort(dizi, kitapAdedi, sayac);
+            break;
+        case 2:
+            insertionSort(dizi, kitapAdedi, sayac);
+            break;
+        case 3:
+            quickSort(dizi, 0, kitapAdedi - 1, sayac);
+            break;
+        case 4: {
             int id, aramaAdimi;
             if (!tamSayiOku("Aranan kitap ID: ", id, 1, INT_MAX)) {
                 delete[] dizi;
@@ -121,17 +141,27 @@ void siralamaAramaMenusu(const KitapKatalogu& katalog) {
             }
             quickSort(dizi, 0, kitapAdedi - 1, sayac);
             int bulunanIndis = binarySearch(dizi, kitapAdedi, id, aramaAdimi);
+            bolumBasligiYaz("BINARY SEARCH / ARAMA SONUCU");
             if (bulunanIndis == -1) cout << "Kitap bulunamadi.\n";
             else {
-                cout << "Kitap bulundu: ";
-                kitapBilgisiYaz(dizi[bulunanIndis]);
+                cout << "Kitap bulundu: " << id << " (indis: " << bulunanIndis << ")\n";
+                kitapTabloBasligiYaz();
+                kitapTabloSatiriYaz(dizi[bulunanIndis]);
+                kitapTabloSonuYaz();
             }
             cout << "Arama adim sayisi: " << aramaAdimi << '\n';
-        } else {
-            if (secim == 1) bubbleSort(dizi, kitapAdedi, sayac);
-            else if (secim == 2) insertionSort(dizi, kitapAdedi, sayac);
-            else quickSort(dizi, 0, kitapAdedi - 1, sayac);
-            for (int i = 0; i < kitapAdedi; i++) kitapBilgisiYaz(dizi[i]);
+            break;
+        }
+        }
+        // Ilk uc secenek icin ortak siralama sonucunu goster.
+        if (secim != 4) {
+            bolumBasligiYaz(secim == 1 ? "BUBBLE SORT / SAYFA (ARTAN)" :
+                            secim == 2 ? "INSERTION SORT / SAYFA (ARTAN)" : "QUICK SORT / ID (ARTAN)");
+            kitapTabloBasligiYaz();
+            for (int i = 0; i < kitapAdedi; i++) kitapTabloSatiriYaz(dizi[i]);
+            kitapTabloSonuYaz();
+            bolumBasligiYaz("ALGORITMA PERFORMANSI");
+            cout << "Kitap adedi: " << kitapAdedi << '\n';
             cout << "Karsilastirma: " << sayac.karsilastirma << '\n';
             if (secim == 2) cout << "Kaydirma: " << sayac.kaydirma << '\n';
             else cout << "Takas: " << sayac.takas << '\n';
