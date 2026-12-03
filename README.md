@@ -15,7 +15,7 @@ Kampus kutuphanesinin kitap katalogunu, duyuru panosunu, islem gecmisini ve odun
 | No | Ad Soyad | Ogrenci No | GitHub | Modul |
 |---|---|---|---|---|
 | 1 | Emre Dinçer | 202307012171 | emredincer | Modul 1 ve 3 |
-| 2 | Yağız Özcan | 202507012035 | Ozcan446 | Modul 2 ve 4 |
+| 2 | Yağız Özcan | 202507012035 | - | Modul 2 ve 4 |
 
 Ogretim elemaninin onayiyla proje iki kisilik grup olarak yurutulmektedir. Ayrintili sorumluluklar ve gerceklesen katki kayitlari icin [GOREV_DAGILIMI.md](GOREV_DAGILIMI.md) dosyasina bakilabilir.
 
@@ -32,7 +32,7 @@ C++11 veya uzerini destekleyen g++ derleyicisi gerekir. Harici kutuphane gerekme
 
 ### Windows - Hazir EXE
 
-`kutuphane.exe` mevcutsa dosyaya cift tiklayarak programi acabilirsiniz. EXE yoksa, Windows uzerinde g++ kurulu iken `EXE_OLUSTUR.cmd` dosyasina bir kez cift tiklayin. Betik ayni kaynak kodlarini derleyerek `kutuphane.exe` olusturur. Derleyici kutuphaneleri statik baglanir; hedef Windows sisteminde calistirma kontrolu yapilmalidir. Kaynak kodlari degistiginde EXE yeniden derlenmelidir. EXE, kaynak kodunun yerine gecmez.
+Bu arayuz revizyonunda eski EXE kaldirildi; guncel kaynaklardan yeniden olusturulmalidir. Windows uzerinde g++ kurulu iken `EXE_OLUSTUR.cmd` dosyasina cift tiklayin. Betik derleme sonrasinda programi da acar. Betik ayni kaynak kodlarini derleyerek `kutuphane.exe` olusturur. Derleyici kutuphaneleri statik baglanir; hedef Windows sisteminde calistirma kontrolu yapilmalidir. Kaynak kodlari degistiginde EXE yeniden derlenmelidir. EXE, kaynak kodunun yerine gecmez.
 
 ### Windows (CMD)
 
@@ -40,7 +40,7 @@ MSYS2 varsayilan konumda kuruluysa ve g++ PATH uzerinde bulunmuyorsa ilk komutu 
 
 ```cmd
 set "PATH=C:\msys64\ucrt64\bin;%PATH%"
-g++ -std=c++11 -Wall -Wextra -Wpedantic -Werror main.cpp kitap_katalogu.cpp ogrenci_hizmetleri.cpp siralama_arama.cpp kampus_rota.cpp -o kutuphane.exe
+g++ -std=c++11 -Wall -Wextra -Wpedantic -Werror main.cpp modul1_kitap_katalogu.cpp modul2_ogrenci_hizmetleri.cpp modul3_siralama_arama.cpp modul4_kampus_rota.cpp -o kutuphane.exe
 kutuphane.exe
 ```
 
@@ -49,7 +49,7 @@ PowerShell uzerinde EXE dosyasi `.\kutuphane.exe` komutuyla acilir. PATH gerekiy
 ### Linux / macOS
 
 ```bash
-g++ -std=c++11 -Wall -Wextra -Wpedantic -Werror main.cpp kitap_katalogu.cpp ogrenci_hizmetleri.cpp siralama_arama.cpp kampus_rota.cpp -o kutuphane
+g++ -std=c++11 -Wall -Wextra -Wpedantic -Werror main.cpp modul1_kitap_katalogu.cpp modul2_ogrenci_hizmetleri.cpp modul3_siralama_arama.cpp modul4_kampus_rota.cpp -o kutuphane
 ./kutuphane
 ```
 
@@ -77,27 +77,45 @@ Her ornek, ana menuden baslayan bagimsiz bir kullanimdir.
 | 3, 4, 104 | ID 104 bulunur; arama 3 adim surer. |
 | 4, 4, 1, 6 | Merkez Kutuphane -> Yemekhane ve Sosyal Alan -> Konferans Salonu; 195 m. |
 
-[Ekran goruntuleri](ekran_goruntuleri/) klasorunde ana menu ve dort modulden ornekler bulunur.
+[Ekran goruntuleri](ekran_goruntuleri/) klasorunde guncel Linux konsol ciktisindan olusturulan onizlemeler bulunur. Bunlar Windows ekran goruntusu degildir. Onceki ekran goruntuleri `ekran_goruntuleri/v9_eski/` klasorunde korunur.
 
 ## Kaynak Dosyalari
 
 | Dosya | Gorev |
 |---|---|
 | `main.cpp` | Ana menu, entegrasyon ve bellek temizligi |
-| `kitap_katalogu.cpp/.h` | Modul 1 |
-| `ogrenci_hizmetleri.cpp/.h` | Modul 2 |
-| `siralama_arama.cpp/.h` | Modul 3 |
-| `kampus_rota.cpp/.h` | Modul 4 |
-| `girdi_yardimcilari.h` | Ortak girdi kontrolleri |
+| `modul1_kitap_katalogu.cpp/.h` | Modul 1 |
+| `modul2_ogrenci_hizmetleri.cpp/.h` | Modul 2 |
+| `modul3_siralama_arama.cpp/.h` | Modul 3 |
+| `modul4_kampus_rota.cpp/.h` | Modul 4 |
+| `girdi_yardimcilari.h` | Ortak girdi kontrolleri ve konsol gorunumu |
+
+## Arayuz revizyonu
+
+Kaynak dosyalarina modul numaralari eklendi. Fonksiyon isimleri, menu secim numaralari, veri yapilari ve algoritmalar korundu. Kitaplar, duyurular, islem gecmisi ve odunc talepleri hizali tablolarda; rota ve algoritma sonuclari ayri basliklarla gosterilir. Uzun alanlar kesilmeden alt satirlara aktarilir. Ortak gorunum yardimcilari `girdi_yardimcilari.h` dosyasindadir. ASCII cerceveler kullanilir; terminal renk veya harici arayuz kutuphanesi gerektirmez. Unicode genislikleri terminale gore farklilik gosterebilir.
+
+## Kitap katalogu girdi iyilestirmesi
+
+Modul 1 menusu kitap ekleme, silme, listeleme ve kayit islemlerini acikca belirtir. Menu numaralari degismedi.
+
+- Kullanilan ID girilirse mevcut kitap gosterilir; yeni ID istenir. Yeni ID alaninda 0 islemi iptal eder.
+- Kitap adi ve yazar adi birlikte eslesirse farkli ID olsa bile kayit reddedilir ve mevcut kitap gosterilir. Sadece kitap adi veya sadece yazar adi eslesmesi kaydi engellemez. Farkli baskilar icin ayri kayit tutulmaz.
+- Kitap ve yazar adlarinda bosluk, tab ve tekrarli alt cizgiler tek `_` haline getirilir; basta/sonda ayirici kalmaz. Ornegin `Veri Yapilari` -> `Veri_Yapilari`. Bu kural ornek kitaplara ve uc ekleme fonksiyonuna da uygulanir. ASCII ve Turkce harflerde buyuk/kucuk harf farki (i/I/İ/ı dahil) tekrar kontrolunde yok sayilir; tam Unicode normalizasyonu yapilmaz.
+- Bos veya sadece ayiricidan olusan adlar, kontrol karakterleri ve `|` kabul edilmez. Orijinal 120 bayt siniri korunur. Duyuru ve islem aciklamalari ile ogrenci adlari degistirilmez.
+- Dosya kaydi ayni `ID|Kitap_Adi|Yazar_Adi|Sayfa` bicimini kullanir. Eski kayitlar kendiliginden degistirilmez; yeniden kaydetmek gerekir.
+
+Guncel dogrulama: C++11/GCC ile 17 fonksiyon test grubu ve 16 konsol senaryosu calistirildi. Kayitlar `testler/katalog_revize_linux/` altindadir. Asagidaki arayuz revizyonu ve V9 kayitlari eski surumlere aittir. Windows calistirma testi yapilmadi.
 
 ## Testler
 
-Guncel V9 Linux dogrulamasinda 8 ortak, 4 Modul 1/3 ve 4 Modul 2/4 fonksiyon test grubu; 13 konsol senaryosu ve 36 Dijkstra rota sorgusu basarilidir. V9 Linux ASan/UBSan denetiminde hata raporlanmamistir. Girdiler, beklenen ve gerceklesen sonuclar [TEST_SENARYOLARI.md](TEST_SENARYOLARI.md) dosyasinda; ham kayitlar [testler/v9_linux/](testler/v9_linux/) klasorundedir. Onceki Windows test kayitlari V8 ve onceki surumlere aittir.
+Arayuz revizyonunda uygulama ve uc test programi C++11/GCC ile uyarilar hata kabul edilerek derlendi; 16 fonksiyon test grubu ve 13 konsol senaryosu gecti. Eski surumle islem metrikleri, hata mesajlari ve kaydedilen dosya baytlari karsilastirildi. Uzun metin ve Turkce UTF-8 girdi kontrolu de yapildi. Clang ASan/UBSan denetimlerinde hata raporlanmadi. Onceki arayuz kayitlari [testler/ui_revize_linux/](testler/ui_revize_linux/) klasorundedir. Windows calistirma testi yapilmadi.
+
+Onceki V9 Linux dogrulamasinda 8 ortak, 4 Modul 1/3 ve 4 Modul 2/4 fonksiyon test grubu; 13 konsol senaryosu ve 36 Dijkstra rota sorgusu basarilidir. V9 Linux ASan/UBSan denetiminde hata raporlanmamistir. Girdiler, beklenen ve gerceklesen sonuclar [TEST_SENARYOLARI.md](TEST_SENARYOLARI.md) dosyasinda; ham kayitlar [testler/v9_linux/](testler/v9_linux/) klasorundedir. Onceki Windows test kayitlari V8 ve onceki surumlere aittir.
 
 Ortak test programi (Linux):
 
 ```bash
-g++ -std=c++11 -Wall -Wextra -Wpedantic -Werror -I. testler/test.cpp kitap_katalogu.cpp ogrenci_hizmetleri.cpp siralama_arama.cpp kampus_rota.cpp -o test_program
+g++ -std=c++11 -Wall -Wextra -Wpedantic -Werror -I. testler/test.cpp modul1_kitap_katalogu.cpp modul2_ogrenci_hizmetleri.cpp modul3_siralama_arama.cpp modul4_kampus_rota.cpp -o test_program
 ./test_program
 ```
 
