@@ -15,7 +15,7 @@ Kampus kutuphanesinin kitap katalogunu, duyuru panosunu, islem gecmisini ve odun
 | No | Ad Soyad | Ogrenci No | GitHub | Modul |
 |---|---|---|---|---|
 | 1 | Emre Dinçer | 202307012171 | emredincer | Modul 1 ve 3 |
-| 2 | Yağız Özcan | 202507012035 | - | Modul 2 ve 4 |
+| 2 | Yağız Özcan | 202507012035 | Ozcan446 | Modul 2 ve 4 |
 
 Ogretim elemaninin onayiyla proje iki kisilik grup olarak yurutulmektedir. Ayrintili sorumluluklar ve gerceklesen katki kayitlari icin [GOREV_DAGILIMI.md](GOREV_DAGILIMI.md) dosyasina bakilabilir.
 
