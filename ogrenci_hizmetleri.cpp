@@ -1,4 +1,5 @@
-#include "ogrenci_hizmetleri.h"
+// MODUL 2 - Islem gecmisi (Stack) ve odunc sirasi (Queue)
+#include "modul2_ogrenci_hizmetleri.h"
 #include "girdi_yardimcilari.h"
 #include <climits>
 using namespace std;
@@ -31,9 +32,14 @@ void yiginiListele(const OgrenciHizmetleri& hizmetler) {
         cout << "Yigin bos.\n";
         return;
     }
+    bolumBasligiYaz("ISLEM GECMISI / LIFO (SON GIREN ILK CIKAR)");
+    tabloCizgisi({10, 61});
+    tabloSatiri({10, 61}, {"SIRA", "ISLEM ACIKLAMASI"});
+    tabloCizgisi({10, 61});
     int sira = 1;
     for (IslemDugumu* dugum = hizmetler.top; dugum != nullptr; dugum = dugum->next)
-        cout << sira++ << ". " << dugum->aciklama << '\n';
+        tabloSatiri({10, 61}, {to_string(sira++), dugum->aciklama});
+    tabloCizgisi({10, 61});
 }
 
 void enqueue(OgrenciHizmetleri& hizmetler, const OduncTalebi& talep) {
@@ -65,11 +71,17 @@ void kuyruguListele(const OgrenciHizmetleri& hizmetler) {
         cout << "Kuyruk bos.\n";
         return;
     }
+    bolumBasligiYaz("ODUNC SIRASI / FIFO (ILK GIREN ILK CIKAR)");
+    tabloCizgisi({5, 12, 19, 10, 16});
+    tabloSatiri({5, 12, 19, 10, 16}, {"SIRA", "OGRENCI NO", "AD SOYAD", "KITAP ID", "KITAP ADI"});
+    tabloCizgisi({5, 12, 19, 10, 16});
     int sira = 1;
     for (TalepDugumu* dugum = hizmetler.front; dugum != nullptr; dugum = dugum->next) {
-        cout << sira++ << ". ";
-        talepBilgisiYaz(dugum->kayit);
+        const OduncTalebi& talep = dugum->kayit;
+        tabloSatiri({5, 12, 19, 10, 16}, {to_string(sira++), talep.ogrenciNo,
+                    talep.adSoyad, to_string(talep.kitapId), talep.kitapAdi});
     }
+    tabloCizgisi({5, 12, 19, 10, 16});
 }
 
 int talepSayisi(const OgrenciHizmetleri& hizmetler) {
@@ -155,8 +167,18 @@ void ogrenciHizmetleriMenusu(OgrenciHizmetleri& hizmetler, const KitapKatalogu& 
     int secim;
     while (true) {
         menuBasligiYaz("MODUL 2 - ISLEM GECMISI VE ODUNC SIRASI");
-        cout << "YIGIN (LIFO)\n1. Islem ekle (Push)\n2. Son islemi cikar (Pop)\n3. Son islemi goster (Peek)\n4. Yigini listele\n"
-             << "KUYRUK (FIFO)\n5. Ogrenci talebi ekle (Enqueue)\n6. Siradaki talebi al (Dequeue)\n7. Kuyrugu listele\n0. Ana menu\n";
+        bolumBasligiYaz("YIGIN / STACK (LIFO)");
+        menuSecenegiYaz(1, "Islem ekle (Push)");
+        menuSecenegiYaz(2, "Son islemi cikar (Pop)");
+        menuSecenegiYaz(3, "Son islemi goster (Peek)");
+        menuSecenegiYaz(4, "Yigini listele");
+        bolumBasligiYaz("KUYRUK / QUEUE (FIFO)");
+        menuSecenegiYaz(5, "Ogrenci talebi ekle (Enqueue)");
+        menuSecenegiYaz(6, "Siradaki talebi al (Dequeue)");
+        menuSecenegiYaz(7, "Kuyrugu listele");
+        cout << string(78, '-') << '\n';
+        menuSecenegiYaz(0, "Ana menu");
+        cout << '\n';
         if (!tamSayiOku("Secim: ", secim, 0, 7) || secim == 0) {
             return;
         }
