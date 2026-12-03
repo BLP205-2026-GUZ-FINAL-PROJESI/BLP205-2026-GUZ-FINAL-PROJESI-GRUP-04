@@ -1,4 +1,5 @@
-#include "kampus_rota.h"
+// MODUL 4 - Graf ve kampus rota analizi
+#include "modul4_kampus_rota.h"
 #include "girdi_yardimcilari.h"
 #include <iomanip>
 #include <climits>
@@ -21,19 +22,24 @@ KampusGrafi ornekKampusOlustur() {
 
 static bool gecerliBinaIndisi(int bina) { return bina >= 0 && bina < BINA_SAYISI; }
 static void binaListesiniYaz(const KampusGrafi& kampus) {
-    for (int i = 0; i < BINA_SAYISI; i++) cout << i + 1 << ". " << kampus.binalar[i] << '\n';
+    bolumBasligiYaz("KAMPUS / BINA LISTESI");
+    for (int i = 0; i < BINA_SAYISI; i++) menuSecenegiYaz(i + 1, kampus.binalar[i]);
 }
 
 void komsulukMatrisiYaz(const KampusGrafi& kampus) {
     binaListesiniYaz(kampus);
-    cout << "\nMesafe matrisi (metre; 0 = baglanti yok veya ayni bina)\n" << setw(6) << " ";
-    for (int i = 0; i < BINA_SAYISI; i++) cout << setw(6) << i + 1;
-    cout << '\n';
+    bolumBasligiYaz("MESAFE MATRISI / METRE");
+    cout << "  0 = baglanti yok veya ayni bina\n";
+    cout << '+' << string(12, '-') << '+' << string(60, '-') << "+\n";
+    cout << "|" << setw(12) << "BINA" << '|';
+    for (int i = 0; i < BINA_SAYISI; i++) cout << setw(10) << i + 1;
+    cout << "|\n+" << string(12, '-') << '+' << string(60, '-') << "+\n";
     for (int i = 0; i < BINA_SAYISI; i++) {
-        cout << setw(6) << i + 1;
-        for (int j = 0; j < BINA_SAYISI; j++) cout << setw(6) << kampus.matris[i][j];
-        cout << '\n';
+        cout << '|' << setw(12) << i + 1 << '|';
+        for (int j = 0; j < BINA_SAYISI; j++) cout << setw(10) << kampus.matris[i][j];
+        cout << "|\n";
     }
+    cout << '+' << string(12, '-') << '+' << string(60, '-') << "+\n";
 }
 
 int bfs(const KampusGrafi& kampus, int baslangic, int sira[]) {
@@ -140,7 +146,14 @@ void kampusRotaMenusu(const KampusGrafi& kampus) {
     int secim;
     while (true) {
         menuBasligiYaz("MODUL 4 - KAMPUS ROTA ANALIZI");
-        cout << "1. Komsuluk matrisi\n2. BFS\n3. DFS\n4. Dijkstra (en kisa rota)\n0. Ana menu\n";
+        bolumBasligiYaz("GRAF / KOMSULUK MATRISI VE GEZINME");
+        menuSecenegiYaz(1, "Komsuluk matrisi (metre)");
+        menuSecenegiYaz(2, "BFS      | Genislik oncelikli gezinme");
+        menuSecenegiYaz(3, "DFS      | Derinlik oncelikli gezinme");
+        menuSecenegiYaz(4, "Dijkstra | En kisa rota");
+        cout << string(78, '-') << '\n';
+        menuSecenegiYaz(0, "Ana menu");
+        cout << '\n';
         if (!tamSayiOku("Secim: ", secim, 0, 4) || secim == 0) {
             return;
         }
@@ -155,6 +168,7 @@ void kampusRotaMenusu(const KampusGrafi& kampus) {
         }
         if (secim == 2 || secim == 3) {
             dugumAdedi = secim == 2 ? bfs(kampus, baslangic - 1, sira) : dfs(kampus, baslangic - 1, sira);
+            bolumBasligiYaz(secim == 2 ? "BFS / ZIYARET SIRASI" : "DFS / ZIYARET SIRASI");
             cout << (secim == 2 ? "BFS: " : "DFS: ");
             rotaBilgisiYaz(kampus, sira, dugumAdedi);
         } else {
@@ -164,6 +178,7 @@ void kampusRotaMenusu(const KampusGrafi& kampus) {
             int mesafe = dijkstra(kampus, baslangic - 1, hedef - 1, sira, dugumAdedi);
             if (mesafe < 0) cout << "Hedefe ulasilamiyor.\n";
             else {
+                bolumBasligiYaz("DIJKSTRA / EN KISA ROTA");
                 cout << "En kisa rota: ";
                 rotaBilgisiYaz(kampus, sira, dugumAdedi);
                 cout << "Toplam mesafe: " << mesafe << " m\n";
