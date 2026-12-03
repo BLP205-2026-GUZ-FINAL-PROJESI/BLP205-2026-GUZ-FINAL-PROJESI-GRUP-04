@@ -1,20 +1,28 @@
+// ORTAK ALAN - Ana menu ve modul entegrasyonu
 #include "girdi_yardimcilari.h"
-#include "kitap_katalogu.h"
-#include "ogrenci_hizmetleri.h"
-#include "siralama_arama.h"
-#include "kampus_rota.h"
+#include "modul1_kitap_katalogu.h"
+#include "modul2_ogrenci_hizmetleri.h"
+#include "modul3_siralama_arama.h"
+#include "modul4_kampus_rota.h"
 using namespace std;
 
 static void anaMenuyuYaz(const KitapKatalogu& katalog, const OgrenciHizmetleri& hizmetler) {
-    menuBasligiYaz("DOGUS UNIVERSITESI | BLP 205 - VERI YAPILARI");
-    cout << "KAMPUS KUTUPHANESI VE OGRENCI HIZMETLERI OTOMASYONU\n"
-         << "------------------------------------------------------------\n"
-         << "Kitap: " << kitapSayisi(katalog) << " | Duyuru: " << duyuruSayisi(katalog)
-         << " | Bekleyen talep: " << talepSayisi(hizmetler) << "\n\n"
-         << "1. Kitap katalogu ve dosya islemleri\n"
-         << "2. Islem gecmisi ve odunc sirasi\n"
-         << "3. Siralama ve arama algoritmalari\n"
-         << "4. Kampus rota analizi\n0. Cikis\n";
+    menuBasligiYaz("DOGUS UNIVERSITESI  /  BLP 205 - VERI YAPILARI  /  GRUP 04");
+    cout << "  KAMPUS KUTUPHANESI VE OGRENCI HIZMETLERI OTOMASYONU\n\n";
+    tabloCizgisi({22, 22, 24});
+    tabloSatiri({22, 22, 24}, {"KITAPLAR", "DUYURULAR", "BEKLEYEN TALEPLER"});
+    tabloCizgisi({22, 22, 24});
+    tabloSatiri({22, 22, 24}, {to_string(kitapSayisi(katalog)),
+                              to_string(duyuruSayisi(katalog)), to_string(talepSayisi(hizmetler))});
+    tabloCizgisi({22, 22, 24});
+    bolumBasligiYaz("ANA MENU / MODULLER");
+    menuSecenegiYaz(1, "MODUL 1 | Kitap katalogu, duyurular ve dosya islemleri");
+    menuSecenegiYaz(2, "MODUL 2 | Islem gecmisi (LIFO) ve odunc sirasi (FIFO)");
+    menuSecenegiYaz(3, "MODUL 3 | Siralama ve arama algoritmalari");
+    menuSecenegiYaz(4, "MODUL 4 | Graf ve kampus rota analizi");
+    cout << string(78, '-') << '\n';
+    menuSecenegiYaz(0, "Guvenli cikis");
+    cout << '\n';
 }
 
 int main() {
